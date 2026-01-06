@@ -1,7 +1,7 @@
 // STEP 1: Initialize game variables
 			// STEP 1a: Pick random number
 			let randomNumber = Math.floor(Math.random() *100) +1;
-            console.log(randomNumber);
+            //console.log(randomNumber);
 			// STEP 1b: Create variables to represent the three paragraphs above that will contain user feedback
 			let guesses = document.querySelector('#guesses');
             let lastResult = document.querySelector('#lastResult');
