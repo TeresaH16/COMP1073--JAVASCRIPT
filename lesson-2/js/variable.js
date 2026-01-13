@@ -1,28 +1,56 @@
 /* STEP 1: Declare variables
 		Use a-z, 0-9, A-Z and underscores, avoiding reserved names
 		All program variables are generally declared at the beginning */
+		let myName;
+		let myAge;
+		let string;
+		let para = document.querySelector('p');
 
 
 		/* STEP 2: Initialize variables
 		Don't confuse a variable with no value with one that doesn't exist at all */
+		myName = 'Teresa Heredia';
+		myAge = 29;
 
 
 		/* STEP 3: Updating variables
 		Once a variable has been declared, this can be done any time */
+		myName = 'Tere';
+		myAge = 30;
+		string = myName + ' ' + myAge;
+		para.textContent = string;
 
 
 		// STEP 4: Variable types (use typeof in the console)
 		// Numbers
+		let numCourse = 6;
+		para.textContent = numCourse;
+		console.log(typeof(numCourse));
 
 		// Strings (use '' or "")
+		let stringCourse = 'Client Side JS';
+		para.textContent = stringCourse;
 
 		// Booleans
+		let iAmAlive = true;
+		let compare = 5 < 2;
+		para.textContent = iAmAlive;
+		console.log('The result of comparison is: ', compare);
 
 		// Arrays
+		let myArray = ['Sarah', 'Steve', 'Shivi']
+		para.textContent = myArray[1];
+
+		let myArray2 = [20,30,40];
+		para.textContent = myArray2[2];
 		
 		// Objects
+		let myDog = {fNname: 'Simba', breed: 'staffy', color:'brown'};
+		console.log(myDog.fNname);
 
 		// STEP 5: Typing (JavaScript is a loosely-typed language)
+		let myNumber = 500;
+		myNumber = false;
 
 		//Difference between var and let 
 		function testScope(){
@@ -59,6 +87,8 @@
 			let b = 10;
 			//let b = 20;
 			console.log('Redeclared let b: ',b);
+
+
 
 		}
 		demo();
