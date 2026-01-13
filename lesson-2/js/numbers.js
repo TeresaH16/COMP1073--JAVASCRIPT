@@ -27,17 +27,40 @@
         
         /* If you want to avoid this precedence, use parenthesis
         (num1 + num2) * 5 - 25 */
-
+        //let num1 = 90;
+        //let num2 = 60;
+        let step2b = (90+60) * 5 - 25;
+        output.textContent = step2b;
         /* STEP 3: Increment and decrement operators
         ++ and -- are mostly found inside loops to move a counter variable to the next value when needed, either up or down. */
+        let x = 5;
+        x++; //x = x+5
+        console.log(x);
+        x--;
+        console.log('x: ',x);
 
+        //PostIncrement: use first and then increase
+        let y = x++;
+        console.log('y: ',y);
+
+        //PreIncrement: increase first and then use
+        let a = 5;
+        let b = ++a;
+        console.log('b: ',b);
+        console.log('a: ',a);
 
         // Note 1 - you cannot increment/decrement a number directly
         // Note 2 - typing num++ or num-- in the console will output the number before incrementing or decrmenting - try ++num or --num, instead
 
         /* STEP 4: Assignment Operators
         = (assignment), += (addition assignment), -= (subtraction assignment), *= (multiplication assignment), /= (division assignment) */
-
+        let step4a = 5;
+        step4a /=2; //step4a = step4a/2
+        output.textContent = step4a;
 
         /* STEP 5: Comparison Operators
         ===	(strict equality), !==	(strict-non-equality), == (equality), < (less than), > (greater than), <= (less than or equal to), >=	(greater than or equal to) */
+        let c  = 2;
+        let d = '2';
+        console.log(c == d);
+        console.log(c === d);
