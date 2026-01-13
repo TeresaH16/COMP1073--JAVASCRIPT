@@ -1,11 +1,21 @@
 /* STEP 1: Number types (integer, float, and double)
         declare and initialize an integer and a float, then in the console, reveal the number type with typeof(varName) */
-        
+        let output = document.querySelector('p');
         // Note - there are also different number systems: binary, octal, and hexadecimal
-
+        let myInt = 10;
+        let myFloat = 5.6789;
+        let typeTest = typeof(myFloat);
+        output.textContent = typeTest;
+        let binNum = 0b1010; //prefix -0b
+        console.log('Binary number: ', binNum)
+        let octalNum = 0o12; //0-7
+        console.log('Octal number: ', octalNum)
+        let hexaNum = 0xA; //0-9 and A-F
+        console.log('Hexa number: ', hexaNum)
         /* STEP 2: Arithmetic operators
         + (addition), - (subtraction), * (multiplication), / (division), % (remainder or modulo), ** (exponent) */
-
+        let step2a = 5 % 3;
+        output.textContent = step2a;
 
         // Try declaring and initializing a couple of variables as numbers
 
