@@ -50,7 +50,9 @@
 
 		// STEP 5: Typing (JavaScript is a loosely-typed language)
 		let myNumber = 500;
+		console.log(typeof(myNumber));
 		myNumber = false;
+		console.log(typeof(myNumber));
 
 		//Difference between var and let 
 		function testScope(){
