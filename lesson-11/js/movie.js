@@ -80,7 +80,7 @@ function displayResults(json) {
             article.appendChild(heading);
             article.appendChild(img);
             article.appendChild(para);
-            section.appendChild(section);
+            section.appendChild(article);
 
         }
     }
