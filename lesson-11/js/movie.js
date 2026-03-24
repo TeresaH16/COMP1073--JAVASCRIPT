@@ -2,7 +2,7 @@
 const baseURL = 'https://www.omdbapi.com/';
 
 // STEP 1: Get your API key from http://www.omdbapi.com/apikey.aspx
-const key = '';
+const key = '6872891a';
 
 // DOM elements
 const searchTerm = document.querySelector('.search');
