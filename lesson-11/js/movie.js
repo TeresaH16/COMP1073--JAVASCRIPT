@@ -4,6 +4,11 @@ const baseURL = 'https://www.omdbapi.com/';
 // STEP 1: Get your API key from http://www.omdbapi.com/apikey.aspx
 const key = '6872891a';
 
+//process to hide API key from front end >>>
+//API_KEY=1234568;
+//require('dotenv').config()
+//const key1 = process.env.API_KEY;
+
 // DOM elements
 const searchTerm = document.querySelector('.search');
 const yearInput = document.querySelector('.year');
