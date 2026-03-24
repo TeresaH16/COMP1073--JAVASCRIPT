@@ -5,7 +5,7 @@
 
 
 // STEP 3: Construct updateDisplay() function
-
+function updateDisplay(verse){
     // STEP 4: Declare and initialize URL to point to text file(s)
     
 
@@ -25,7 +25,8 @@
     
     // STEP 5f: Finish the chain with a catch() to grab any errors that may have been thrown by the promise, and display them on the page
 
-
+}
+updateDisplay(verse);
 // STEP 6: Initialize the app with Verse 1
 
 // This page inspired by and adapted from https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Fetching_data
