@@ -14,7 +14,7 @@ const section = document.querySelector('section');
 searchForm.addEventListener('submit', fetchResults);
 
 // Function to fetch results
-function fetchResults(event) {
+async function fetchResults(event) {
     // STEP 3: Prevent default form submission
     event.preventDefault();
 
@@ -32,11 +32,17 @@ function fetchResults(event) {
     console.log("Request URL: ", url);
 
     // STEP 5: Use fetch() to get data and pass to displayResults()
-    fetch(url)
-        .then(response => response.json())
-        .then(json => displayResults(json))
-        .catch(error => console.error('Error:', error));
+    try { 
+
+        const response = await fetch(utl);
+        const json = await response.json();
+        displayResults(json);
         
+    }
+    catch(error){
+        console.error('Error: ', error);
+    }
+       
 
 }
 
