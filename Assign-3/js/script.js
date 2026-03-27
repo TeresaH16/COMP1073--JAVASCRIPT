@@ -9,3 +9,26 @@ const clearCompletedBtn = document.getElementById("clearCompletedBtn");
 const clearAllBtn = document.getElementById("clearAllBtn");
 const dingSound = document.getElementById("dingSound");
 const filterButtons = document.querySelectorAll(".filter-btn");
+
+// data
+
+let tasks = [];
+let currentFilter = "all";
+
+// local storage 
+
+function saveTasks() {
+    localStorage.setItem("taskBloomTasks", JSON.stringify(tasks));
+}
+
+function loadTasks() {
+    const savedTasks = localStorage.getItem("taskBloomTasks");
+
+    if (savedTasks) {
+        tasks = JSON.parse(savedTasks);
+    }
+}
+
+// event listeners
+
+addBtn.addEventListener("click", addTask);
