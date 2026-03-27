@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Bloom - To-Do List</title>
+    <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+    <main class="app">
+        <header class="app-header">
+            <h1>Task Bloom</h1>
+            <p class="subtitle">Stay organized, finish tasks, and keep blooming 🌸</p>
+        </header>
+
+        <section class="input-section">
+            <label for="todoInput" class="sr-only">Enter a to-do item</label>
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="Type a new task..."
+                maxlength="100"
+            />
+            <button id="addBtn">Add Task</button>    
+        </section>
+
+        <section class="filter-section">
+            <button class="filter-btn active-filter" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <section class="extras">
+            <button id="clearCompletedBtn" class="secondary-btn">Clear Completed</button>
+            <button id="clearAllBtn" class="danger-btn">Clear All</button>
+        </section>
+
+        <section class="stats">
+            <p>Total Tasks: <span id="totalTasks">0</span></p>
+            <p>Completed: <span id="completedTasks">0</span></p>
+            <p>Remaining: <span id="remainingTasks">0</span></p>
+        </section>
+
+        <section class="list-section">
+            <ul id="todoList"></ul>
+            <p id="emptyMessage" class="empty-message">No tasks yet. Add one to get started.</p>
+        </section>
+    </main>
+
+    <audio id="dingSound" src="ding.mp3" preload="auto"></audio>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
