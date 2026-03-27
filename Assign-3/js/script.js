@@ -32,3 +32,22 @@ function loadTasks() {
 // event listeners
 
 addBtn.addEventListener("click", addTask);
+
+todoInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        addTask();
+    }
+});
+
+clearCompletedBtn.addEventListener("click", clearCompletedTasks);
+clearAllBtn.addEventListener("click", clearAllTasks);
+
+for (let i = 0; i < filterButtons.length; i++) {
+    filterButtons[i].addEventListener("click", function () {
+        currentFilter = this.dataset.filter;
+        updateActiveFilterButton();
+        renderTasks();
+    });
+}
+
+// Add tasks 
