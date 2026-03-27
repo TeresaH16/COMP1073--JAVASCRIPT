@@ -141,3 +141,80 @@ body {
 .danger-btn:hover {
     background-color: #ffd0d0;
 }
+
+/* === stats === */
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding: 14px;
+    background-color: #f8faff;
+    border-radius: 12px;
+    color: #344054;
+}
+
+/* === Task list === */
+
+#todoList {
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: #f9fafb;
+    border: 1px solid #eaecf0;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+.todo-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.todo-text {
+    word-break: break-word;
+    font-size: 1rem;
+}
+
+.todo-item.completed {
+    background-color: #e7f8ec;
+    border-color: #b7e4c7;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    opacity: 0.75;
+}
+
+.delete-btn {
+    border: none;
+    background-color: #ff5c5c;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #e64848;
+}
+
+.empty-message {
+    text-align: center;
+    color: #667085;
+    margin-top: 20px;
+}
