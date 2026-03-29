@@ -4,3 +4,13 @@ const API_KEY = "X1dnmimpGAB5DLzRObFOCqQWB5exZtgD";
 const SEARCH_URL = "https://api.giphy.com/v1/gifs/search";
 const TRENDING_URL = "https://api.giphy.com/v1/gifs/trending";
 
+const searchForm = document.querySelector("#search-form");
+const searchInput = document.querySelector("#search-input");
+const trendingBtn = document.querySelector("#trending-btn");
+const randomBtn = document.querySelector("#random-btn");
+const ratingFilter = document.querySelector("#rating-filter");
+const statusMessage = document.querySelector("#status-message");
+const resultsContainer = document.querySelector("#results");
+const showFavoritesBtn = document.querySelector("#show-favorites-btn");
+const clearFavoritesBtn = document.querySelector("#clear-favorites-btn");
+const favoritesPreview = document.querySelector("#favorites-preview");
