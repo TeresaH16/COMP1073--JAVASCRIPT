@@ -20,7 +20,73 @@
         <section class="intro card">
             <h2>About this project</h2>
             <p>This page demonstrates how to connect to a third-party API using JavaScript. It uses the GIPHY API to search for GIFs, display trending GIFS, and save favorites.</p>
+            
+            <p>Documentation followed:
+                <a href="https://developers.giphy.com/docs/api/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >
+                GIPHY API Quickstart Guide
+                </a>
+            </p>
+
+            <p class="powered-by">
+                Powered by GIPHY
+            </p>
+        </section>
+
+        <section class="controls card">
+            <h2>Search GIFs</h2>
+
+            <form id="search-form" class="search-form">
+                <label for="search-input" class="sr-only">Search for GIFs</label>
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search for gifs... like cats, happy, dance"
+                    maxlength="50"
+                    required
+                />
+                <button type="submit">Search</button>
+                <button type="button" id="trending-btn">Show Trending</button>
+                <button type="button" id="random-btn">Random Fun Topic</button>    
+            </form>
+
+            <div class="filters">
+                <label for="rating-filter">Filter by Rating:</label>
+                <select id="rating-filter">
+                    <option value="all">All</option>
+                    <option value="g">G</option>
+                    <option value="pg">PG</option>
+                    <option value="pg-13">PG-13</option>
+                    <option value="r">R</option>
+                </select>
+
+                <button type="button" id="show-favorites-btn">Show Favorites</button>
+                <button type="button" id="clear-favorites-btn">Clear Favorites</button>
+            </div>
+        </section>
+
+        <section class="status card">
+            <h2>Results</h2>
+            <p id="status-message">Loading trending GIFs...</p>
+        </section>
+
+        <section id="results" class="gif-grid"></section>
+
+        <section class="favorites-section card">
+            <h2>Saved Favorites</h2>
+            <div id="favorites-preview" class="favorites-preview"></div>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Assignment 4 - Third Party APIs</p>
+            <p>Built with HTML, CSS, JavaScript and the GIPHY API</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
