@@ -137,3 +137,29 @@ async function fetchTrendingGifs() {
     }
 }
 
+async function searchGifs(query) {
+    try {
+        setStatus(`Searching for "${query}"...`);
+        resultsContainer.innerHTML = "";
+
+        const encodedQuery = encondeURIComponent(query);
+        const response = await fetch(
+            `${SEARCH_URL}?api_key=${API_KEY}&q=${encodedQuery}&limit=12`
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        currentGifs = data.data || [];
+
+        const filteredGifs = filterByRating(currentGifs);
+        renderGifs(filteredGifs);
+
+        setStatus(`Showing ${filteredGifs.length} result(s) for "${query}".`);
+    } catch (error) {
+        setStatus("Sorry, something went wrong while searching.");
+        resultsContainer.innerHTML = `<p>Error: ${error.message}</p>`;
+    } 
+}
