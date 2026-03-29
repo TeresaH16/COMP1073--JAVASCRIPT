@@ -14,3 +14,17 @@ const resultsContainer = document.querySelector("#results");
 const showFavoritesBtn = document.querySelector("#show-favorites-btn");
 const clearFavoritesBtn = document.querySelector("#clear-favorites-btn");
 const favoritesPreview = document.querySelector("#favorites-preview");
+
+const randomTopics = [
+    "cats",
+    "dogs",
+    "happy",
+    "coding",
+    "coffee",
+    "funny",
+    "dance",
+    "celebration",
+    "guinea pigs",
+    "weekend"
+];
+
