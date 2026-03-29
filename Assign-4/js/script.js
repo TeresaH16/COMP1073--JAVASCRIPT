@@ -28,3 +28,13 @@ const randomTopics = [
     "weekend"
 ];
 
+let currentGifs = [];
+
+function setStatus(message) {
+    statusMessage.textContent = message;
+}
+
+function getFavorites() {
+    const savedFavorites = localStorage.getItem("giphyFavorites");
+    return savedFavorites ? JSON.parse(savedFavorites) : [];
+}
