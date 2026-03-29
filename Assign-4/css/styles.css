@@ -223,3 +223,18 @@ a {
   position: absolute;
   left: -9999px;
 }
+
+@media (max-width: 760px) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gif-card img {
+    height: 220px;
+  }
+}
