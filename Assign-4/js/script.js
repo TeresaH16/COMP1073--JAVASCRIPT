@@ -38,3 +38,32 @@ function getFavorites() {
     const savedFavorites = localStorage.getItem("giphyFavorites");
     return savedFavorites ? JSON.parse(savedFavorites) : [];
 }
+
+function savedFavorites(favorites) {
+    localStorage.setItem("giphyFavorites", JSON.stringify(favorites));
+}
+
+function updateFavoritesPreview() {
+    const favorites = getFavorites();
+
+    if (favorites.length === 0) {
+        favoritesPreview.innerHTML = "<p>No favorites saved yet.</p>";
+        return;
+    }
+
+    favoritesPreview.innerHTML = favorites
+        .slice(0, 8)
+        .map(
+            (gif) => `
+                <div class="favorite-thumb">
+                    <img src="${gif.image}" alt="${gif.title}">
+                    <p>${gif.title}</p>
+                </div>    
+            `
+        )
+        .join("");
+}
+
+function createGifCard(gif) {
+    
+}
