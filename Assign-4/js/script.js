@@ -94,3 +94,46 @@ function createGifCard(gif) {
     `;
 }
 
+function renderGifs(gifs) {
+    if (!gifs || gifs.length === 0) {
+        resultsContainer.innerHTML = "<p>No GIFs found.</p>";
+        return;
+    }
+
+    resultsContainer.innerHTML = gifs.map(createGifCard).join("");
+}
+
+function filterByRating(gifs) {
+    const selectedRating = ratingFilter.value;
+
+    if (selectedRating === "all") {
+        return gifs;
+    }
+
+    return gifs.filter((gif) => gif.rating === selectedRating);
+}
+
+async function fetchTrendingGifs() {
+    try {
+        setStatus("Loading trending GIFs...");
+        resultsContainer.innerHTML = "";
+
+        const response = await fetch(`${TRENDING_URL}?api_key=${API_KEY}&limit=12`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        currentGifs = data.data || [];
+
+        const filteredGifs = filterByRating(currentGifs);
+        renderGifs(filteredGifs);
+
+        setStatus(`Showing ${filteredGifs.length} trending GIFs.`);
+    } catch (error) {
+        setStatus("Sorry, something went wrong while loading trending GIFs.");
+        resultsContainer.innerHTML = `<p>Error: ${error.message}</p>`;
+    }
+}
+
