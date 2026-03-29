@@ -65,5 +65,31 @@ function updateFavoritesPreview() {
 }
 
 function createGifCard(gif) {
+    const title = gif.title && gif.title.trim() ? gif.title : "Untitled GIF";
+    const username = gif.username && gif.username.trim() ? gif.username : "Unknown";
+    const rating = gif.rating ? gif.rating.toUpperCase() : "N/A";
+    const imageUrl = 
+        gif.images?.fixed_height?.url ||
+        gif.images?.downsized?.url ||
+        gif.images?.original?.url ||
+        "";
+    const giphyPage = gif.url || "#";
     
+    return `
+        <article class="gif-card">
+            <img src="${imageUrl}" alt="${title}">
+            <div class="gif-info">
+                <h3>${title}</h3>
+                <div class="gif-meta">
+                    <p><strong>Username:</strong> ${username}</p>
+                    <p><strong>Rating:</strong> ${rating}</p>
+                    <p><strong>ID:</strong> ${gif.id}</p>
+                </div>
+                <div class="card-actions">
+                    <button class="favorite-btn" data-id="${gif.id}">Save Favorite</button>
+                    <a class="open-btn" href="${giphyPage}" target="_blank" rel="noopener noreferrer">Open on GIPHY</a>
+                </div>
+            </div>
+        </article>
+    `;
 }
