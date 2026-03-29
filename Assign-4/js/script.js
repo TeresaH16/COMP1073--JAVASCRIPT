@@ -93,3 +93,4 @@ function createGifCard(gif) {
         </article>
     `;
 }
+
