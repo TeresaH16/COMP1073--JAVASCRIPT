@@ -163,3 +163,69 @@ async function searchGifs(query) {
         resultsContainer.innerHTML = `<p>Error: ${error.message}</p>`;
     } 
 }
+
+function savedFavoritesById(gifId) {
+    const selectedGif = currentGifs.find((gif) => gif.id === gifId);
+
+    if (!selectedGif) {
+        return;
+    }
+
+    const favorites = getFavorites();
+    const alreadySaved = favorites.some((gif) => gif.id === gifId);
+
+    if (alreadySaved) {
+        alert("That GIF is already in your favorites.");
+        return;
+    }
+
+    const favoriteGif = {
+        id: selectedGif.id,
+        title: selectedGif.title && selectedGif.title.trim() ? selectedGif.title : "Untitled GIF",
+        image:
+            selectedGif.images?.fixed_height?.url ||
+            selectedGif.images?.downsized?.url ||
+            selectedGif.images?.original?.url ||
+            ""
+    };
+
+    favorites.push(favoriteGif);
+    savedFavorites(favorites);
+    updateFavoritesPreview();
+
+    alert("GIF ssaved to favorites.");
+}
+
+function showFavoritesOnly() {
+    const favorites = getFavorites();
+
+    setStatus(`Showing ${favorites.length} favorite GIF(s).`);
+
+    if (favorites.length === 0) {
+        resultsContainer.innerHTML = "<p>You have no saved favorites yet.</p>"
+        return;
+    }
+
+    resultsContainer.innerHTML = favorites
+        .map(
+            (gif) => `
+                <article class="gif-card">
+                    <img src="${gif.image}" alt="${gif.title}">
+                    <div class="gif-info">
+                        <h3>${gif.title}</h3>
+                        <div class="gif-meta">
+                            <p><strong>Saved Favorite</strong></p>
+                        </div>
+                    </div>
+                </article>
+            `
+        )
+        .join("");
+}
+
+function clearFavorites() {
+    localStorage.removeItem("giphyFavorites");
+    updateFavoritesPreview();
+    setStatus("Favorites cleared.");
+}
+
