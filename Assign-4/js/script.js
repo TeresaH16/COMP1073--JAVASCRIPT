@@ -229,3 +229,55 @@ function clearFavorites() {
     setStatus("Favorites cleared.");
 }
 
+searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const query = searchInput.value.trim();
+
+    if (!query) {
+        setStatus("Plesse enter a search term.");
+        return;
+    }
+
+    searchGifs(query);
+});
+
+trendingBtn.addEventListener("click", () => {
+    fetchTrendingGifs();
+});
+
+randomBtn.addEventListener("click", () => {
+    const randomTopic = 
+        randomTopics[Math.floor(Math.random() * randomTopics.length)];
+    searchInput.value = randomTopic;
+    searchGifs(randomTopic);    
+});
+
+ratingFilter.addEventListener("change", () => {
+    const filteredGifs = filterByRating(currentGifs);
+    renderGifs(filteredGifs);
+
+    if (currentGifs.length === 0) {
+        setStatus("No GIFs loaded yet.");
+    } else {
+        setStatus(`Showing ${filteredGifs.length} filtered GIF(s).`);
+    }
+});
+
+showFavoritesBtn.addEventListener("click", () => {
+  showFavoritesOnly();
+});
+
+clearFavoritesBtn.addEventListener("click", () => {
+  clearFavorites();
+});
+
+resultsContainer.addEventListener("click", (event) => {
+  if (event.target.classList.contains("favorite-btn")) {
+    const gifId = event.target.dataset.id;
+    saveFavoriteById(gifId);
+  }
+});
+
+updateFavoritesPreview();
+fetchTrendingGifs();
