@@ -113,7 +113,8 @@ document.addEventListener("mousemove", e => {
 
   const red = Math.floor((x / width) * 255);
   const green = Math.floor((y / height) * 255);
-  const blue = 150;
+  //const blue = 150;
+  const blue = Math.floor(((x + y) / (width + height)) * 255);
 
   document.body.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
 });
