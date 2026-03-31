@@ -190,7 +190,7 @@ function savedFavoritesById(gifId) {
     };
 
     favorites.push(favoriteGif);
-    savedFavorites(favorites);
+    saveFavorites(favorites);
     updateFavoritesPreview();
 
     alert("GIF ssaved to favorites.");
