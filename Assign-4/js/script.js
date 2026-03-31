@@ -1,6 +1,6 @@
-// API_Key: X1dnmimpGAB5DLzRObFOCqQWB5exZtgD
+// API_Key: o9FS1OwD32ATOnmZvtRGPIYiQe0ywMIq
 
-const API_KEY = "X1dnmimpGAB5DLzRObFOCqQWB5exZtgD";
+const API_KEY = "o9FS1OwD32ATOnmZvtRGPIYiQe0ywMIq";
 const SEARCH_URL = "https://api.giphy.com/v1/gifs/search";
 const TRENDING_URL = "https://api.giphy.com/v1/gifs/trending";
 
