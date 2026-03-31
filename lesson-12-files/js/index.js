@@ -105,6 +105,17 @@ resizeBody(); // initial call
 // --------------------
 document.addEventListener("mousemove", e => {
   // TODO: Change body background color based on mouse X/Y position
+  const x = e.clientX;
+  const y = e.clientY;
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+
+  const red = Math.floor((x / width) * 255);
+  const green = Math.floor((y / height) * 255);
+  const blue = 150;
+
+  document.body.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
 });
 
 
