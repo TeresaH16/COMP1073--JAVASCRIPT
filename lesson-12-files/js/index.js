@@ -52,12 +52,36 @@ const addTextButton = document.getElementById("addTextButton");
 // TODO: Add click event to create a new paragraph with a random fun fact
 // TODO: Add class 'highlight' and append it to the section
 // TODO: Save it in an array for resetting later
+const addedFacts = [];
+
+const funFacts = [
+  "Honey never spoils.",
+  "Bananas are berries, but strawberries are not.",
+  "Octopuses have 3 hearts.",
+  "A group of flamingos is called a flamboyance.",
+  "Sharks existed before trees."
+];
+
+addTextButton.addEventListener("click", () => {
+  const randomFact = funFacts[Math.floor(Math.random() * funFacts.length)];
+  const newPara = document.createElement("p");
+  newPara.textContent = randomFact;
+  newPara.classList.add("highlight");
+  section.appendChild(newPara);
+  addedFacts.push(newPara);
+});
 
 // --------------------
 // Step 6: Button to reset fun facts
 // --------------------
 const resetButton = document.getElementById("resetButton");
 // TODO: Add click event to remove all fun fact paragraphs
+resetButton.addEventListener("click", () => {
+  addedFacts.forEach((p) => {
+    p.remove();
+  });
+  addedFacts.length = 0;
+});
 // TODO: Clear the array tracking them
 
 // --------------------
