@@ -90,7 +90,13 @@ resetButton.addEventListener("click", () => {
 const body = document.body;
 function resizeBody() {
   // TODO: Set body width and height to 75% of window.innerWidth/innerHeight
+  const width = window.innerWidth * 0.75;
+  const height = window.innerHeight * 0.75;
+
+  body.style.width = width + "px";
+  body.style.height = height + "px";
 }
+
 window.addEventListener("resize", resizeBody);
 resizeBody(); // initial call
 
