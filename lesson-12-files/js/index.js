@@ -8,28 +8,42 @@
 const myLink = document.querySelector("a");
 // TODO: Change the link text (e.g., "MDN Learning Resources")
 // TODO: Change the link URL to the MDN Client-side Web APIs page
-
+myLink.textContent = "MDN Learning Resources";
+myLink.href = "https://developer.mozilla.org/en-US/docs/Web/JavaScript";
 // --------------------
 // Step 2: Add a new paragraph dynamically
 // --------------------
 const section = document.querySelector("section");
 // TODO: Create a new paragraph element
+const newPara = document.createElement("p");
 // TODO: Set its text content
+newPara.textContent = "Enojoy learning DOM Module";
 // TODO: Add a class 'highlight'
+newPara.classList.add("highlight");
 // TODO: Append it to the section
+section.appendChild(newPara);
 
 // --------------------
 // Step 3: Prepend text to the first paragraph in section
 // --------------------
 const firstPara = section.querySelector("p:first-of-type");
 // TODO: Create a text node (e.g., "Fun fact: ")
+const newTextNode = document.createTextNode("Fun fact: ");
 // TODO: Prepend it to firstPara
+firstPara.prepend(newTextNode);
 
 // --------------------
 // Step 4: Button to toggle paragraph styles
 // --------------------
 const colorButton = document.getElementById("colorButton");
 // TODO: Add click event to toggle a 'dynamic' class on all paragraphs
+colorButton.addEventListener("click", () => {
+  const paragraphs = document.querySelectorAll("p");
+
+  paragraphs.forEach((p) => {
+    p.classList.toggle("dynamic");
+  });
+});
 
 // --------------------
 // Step 5: Button to add random fun facts
